@@ -1,0 +1,6 @@
+/* The newest version always comes from the network. The saved copy is only used without a connection. */
+const C="beesmas",F=["./", "data.js?v=a6915396", "market.js?v=4e59aaa5", "english.js?v=ecf04c91", "icons.js?v=9b017fc0", "trade.js?v=0a7d41b4", "app.js?v=4d867172", "prix.json", "manifest.webmanifest", "icone-192.png", "polices/fredoka-500.woff2", "polices/fredoka-600.woff2", "polices/nunito-400.woff2", "polices/nunito-700.woff2", "polices/nunito-800.woff2"];
+self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(F)).catch(()=>{}))});
+self.addEventListener("activate",e=>e.waitUntil(self.clients.claim()));
+self.addEventListener("fetch",e=>{const r=e.request,u=new URL(r.url);if(r.method!=="GET"||u.origin!==location.origin)return;e.respondWith(fetch(r).then(x=>{if(x.ok){const k=x.clone();e.waitUntil(caches.open(C).then(c=>c.put(r,k)))}return x}).catch(async()=>await caches.match(r,{ignoreSearch:true})||r.mode==="navigate"&&await caches.match("./")||Response.error()))});
+self.addEventListener("notificationclick",e=>{e.notification.close();e.waitUntil(self.clients.matchAll({type:"window"}).then(l=>l[0]?l[0].focus():self.clients.openWindow("./#timers")))});
